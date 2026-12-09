@@ -1,4 +1,4 @@
-const CACHE = 'hyllytarkastus-v16-kohteet';
+const CACHE = 'hyllytarkastus-v23-havainto-sanat';
 const ASSETS = [
   './',
   './index.html',
