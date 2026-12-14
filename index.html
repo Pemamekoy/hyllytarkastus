@@ -85,7 +85,7 @@
 <script>
 (() => {
   const PARTS=['Diagonaali','Etupystypylväs','Takapystypylväs','Etuvaakapalkki','Takavaakapalkki','Alavaakatuki','Ylävaakatuki','Vaakatuki','Vaakapalkin varmistin','Törmäyssuoja','Törmäyssuojan kiinnitys','Aluslevyn kiinnitys','Täytealuslevy','Keskiside','Ristiside','Muu tuentaosa','Varmistin/sokka','Hyllystön osien kiinnitys','Taustaritilä','Hyllyritilä','Lattiarakenne','Kuormituskyltti','Muu'];
-  const TYPES=['Painauma','Repeämä','Ruoste','Viilto','Halkeama','Saumavaurio','Kiertymä','Irronnut','Taipuma','Puute','Murtuma','Pois paikaltaan','Hitsisauma vaurioitunut','Muu'];
+  const TYPES=['Painauma','Repeämä','Ruoste','Viilto','Halkeama','Saumavaurio','Kiertymä','Irronnut','Taipuma','Puute','Murtuma','Pois paikaltaan','Hitsisauma vaurioitunut','Asennusvirhe','Muu'];
   const ACTIONS=['Seuraa','Vaihda/korjaa 4 viikon kuluessa','Aseta käyttökieltoon','Lisää','Kiristä','Tarkista','Vaihda','Korjaa','Asenna','Laita paikalleen','Kiinnitä','Poista','Muu'];
   const DEFAULTS={Vihreä:'Seuraa',Oranssi:'Vaihda/korjaa 4 viikon kuluessa',Punainen:'Aseta käyttökieltoon'};
   const LEVEL_PARTS=['Diagonaali','Etuvaakapalkki','Takavaakapalkki'];
@@ -298,7 +298,7 @@
   // ===== Sanelu: puhe tekstiksi ja kenttien automaattinen täyttö =====
   const NUM_WORDS={yksi:1,ykkönen:1,ensimmäinen:1,kaksi:2,kakkonen:2,toinen:2,kolme:3,kolmonen:3,kolmas:3,neljä:4,nelonen:4,neljäs:4,viisi:5,vitonen:5,viides:5,kuusi:6,kuutonen:6,kuudes:6,seitsemän:7,seiska:7,seitsemäs:7,kahdeksan:8,kasi:8,kahdeksas:8,yhdeksän:9,ysi:9,yhdeksäs:9,kymmenen:10,kymppi:10,kymmenes:10};
   const PART_RULES=[[/törmäyssuojankiinnit/,'Törmäyssuojan kiinnitys'],[/törmäyssuoj/,'Törmäyssuoja'],[/aluslevynkiinnit/,'Aluslevyn kiinnitys'],[/täytealuslev|täytelev/,'Täytealuslevy'],[/osienkiinnit|hyllystönkiinnit/,'Hyllystön osien kiinnitys'],[/taustaritil|takaritil/,'Taustaritilä'],[/ritil/,'Hyllyritilä'],[/lattia/,'Lattiarakenne'],[/kuormituskylt|kuormakylt|kantavuuskylt|kylt/,'Kuormituskyltti'],[/tuentaos|muutuenta|tuenta/,'Muu tuentaosa'],[/vaakapalkinvarmist|lukitustap|lukkotap/,'Vaakapalkin varmistin'],[/sokka|sokan|varmistin/,'Varmistin/sokka'],[/etuvaakapalk|etupalk/,'Etuvaakapalkki'],[/takavaakapalk|takapalk/,'Takavaakapalkki'],[/alavaakatu/,'Alavaakatuki'],[/ylävaakatu/,'Ylävaakatuki'],[/takapystypylv|takapylv|takajalk/,'Takapystypylväs'],[/etupystypylv|etupylv|etujalk|pystypylv|pylvä/,'Etupystypylväs'],[/diagonaal|vinotu/,'Diagonaali'],[/keskisit|keskisid/,'Keskiside'],[/ristisit|ristisid/,'Ristiside'],[/vaakatu/,'Vaakatuki'],[/vaakapalk|palkki|palkin|palkissa/,'Etuvaakapalkki']];
-  const TYPE_RULES=[[/hitsisaum|hitsi/,'Hitsisauma vaurioitunut'],[/saumavaur|sauma/,'Saumavaurio'],[/painaum|lommo|kolhu/,'Painauma'],[/repeäm|revenn|repeyt|revennyt/,'Repeämä'],[/ruost/,'Ruoste'],[/viilto|viillo/,'Viilto'],[/halkea|halkeil|särö/,'Halkeama'],[/kierty|kiertyn|kiero|vääntyn|väänty/,'Kiertymä'],[/irronn|irti|irrallaan|löysä|löystyn/,'Irronnut'],[/taipu|taivu|käyr/,'Taipuma'],[/puuttu|puute/,'Puute'],[/murtu|poikki|katken/,'Murtuma'],[/poispaikalta|väärässäpaikassa|siirtyn/,'Pois paikaltaan']];
+  const TYPE_RULES=[[/asennusvir|asennusvirhe|väärin ?asenn|asennettu ?väärin/,'Asennusvirhe'],[/hitsisaum|hitsi/,'Hitsisauma vaurioitunut'],[/saumavaur|sauma/,'Saumavaurio'],[/painaum|lommo|kolhu/,'Painauma'],[/repeäm|revenn|repeyt|revennyt/,'Repeämä'],[/ruost/,'Ruoste'],[/viilto|viillo/,'Viilto'],[/halkea|halkeil|särö/,'Halkeama'],[/kierty|kiertyn|kiero|vääntyn|väänty/,'Kiertymä'],[/irronn|irti|irrallaan|löysä|löystyn/,'Irronnut'],[/taipu|taivu|käyr/,'Taipuma'],[/puuttu|puute/,'Puute'],[/murtu|poikki|katken/,'Murtuma'],[/poispaikalta|väärässäpaikassa|siirtyn/,'Pois paikaltaan']];
   const ACTION_RULES=[[/käyttökiel|käytöstä|käyttöön ei/,'Aseta käyttökieltoon'],[/(4|neljän|neljässä) ?viiko/,'Vaihda/korjaa 4 viikon kuluessa'],[/kiristä|kiristet/,'Kiristä'],[/vaihda|vaihdet|uusita|uusitaan/,'Vaihda'],[/korjaa|korjat/,'Korjaa'],[/asenna|asennet/,'Asenna'],[/paikalleen/,'Laita paikalleen'],[/kiinnitä|kiinnitet/,'Kiinnitä'],[/\blisää\b|lisätään/,'Lisää'],[/tarkista|tarkistet/,'Tarkista'],[/\bpoista\b|poistet/,'Poista'],[/\bseura(a|ta|taan|ntaan)\b/,'Seuraa']];
   const toNum=w=>{if(!w)return '';w=w.toLowerCase().replace(/[.,:]$/,'');if(/^\d+$/.test(w))return w;return NUM_WORDS[w]?String(NUM_WORDS[w]):''};
   function parseDictation(raw){
@@ -357,7 +357,7 @@
     return'free';
   }
   const SLOT_LABEL={location:'sijainti',part:'havainnon kohde',level:'taso',classification:'luokitus',type:'havainnon tyyppi',action:'toimenpide',free:'lisätiedot'};
-  const item=(label,insert,cls,sep=', ')=>({label,insert,cls,sep});
+  const item=(label,insert,cls,sep=' ')=>({label,insert,cls,sep});
   function slotItems(slot,p){
     const L=learned();
     switch(slot){

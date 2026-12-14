@@ -1,4 +1,4 @@
-const CACHE = 'hyllytarkastus-v24-sharepoint-paketti';
+const CACHE = 'hyllytarkastus-v25-ei-pilkkua';
 const ASSETS = [
   './',
   './index.html',
