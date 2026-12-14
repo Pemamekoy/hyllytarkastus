@@ -1,4 +1,4 @@
-const CACHE = 'hyllytarkastus-v25-ei-pilkkua';
+const CACHE = 'hyllytarkastus-v26-raportti-pdf';
 const ASSETS = [
   './',
   './index.html',
